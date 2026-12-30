@@ -1,8 +1,12 @@
-_site
-.sass-cache
+node_modules/
+dist/
+.DS_Store
+git-update.sh
+
+# Local artifacts from the former Jekyll setup
+_site/
+.sass-cache/
+.jekyll-cache/
 Gemfile.lock
 *.gem
-.DS_Store
-.jekyll-cache
-git-update.sh
-vendor/*
+vendor/

@@ -1,8 +1,5 @@
-# FromHumanVisiontoMachineVision2026
+# From Human Vision to Machine Vision
 
-Export flyer to pdf by selecting "Show in browser" then print the page. 
+Run `npm run dev` from the repository root and open `/subsites/humanmachinevision2026/website/` on the local Vite server.
 
-Run website locally:
-
-`cd website`
-`npx serve .`
+To export a flyer, open `/subsites/humanmachinevision2026/hvmv_workshop_flyer.html` and print to PDF. To update the published flyer, replace the corresponding PDF in `public/subsites/humanmachinevision2026/`.
