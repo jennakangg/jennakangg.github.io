@@ -230,6 +230,12 @@ export const publications = [
 export const presentations = [
   {
     title: "Limits of Visual Saliency Models for AI-Generated Videos",
+    teaser: {
+      src: "/assets/img/publications/vss-2026-saliency.webp",
+      alt: "AI-generated video frame of a pizza in a robotic kitchen, compared with recorded human gaze and predictions from ViNet and ACL-net",
+      width: 1100,
+      height: 625
+    },
     authors: "Jenna Kang, Niall L Williams, Maria Beatriz Silva, Kenneth Chen, Patsorn Sangkloy, Qi Sun",
     venue: "Journal of Vision (JOV)",
     venueHighlight: "VSS 2026",
@@ -318,6 +324,8 @@ export const experience = [
 ];
 
 export const teaching = [
+  "CS-GY 9223 Virtual and Augmented Reality (NYU Tandon)",
+  "CS-GY 6313 Information Visualization (NYU Tandon)",
   "CS3001 Computing and Society Spring 2024",
   "CS3001 Computing and Society Fall 2023"
 ];

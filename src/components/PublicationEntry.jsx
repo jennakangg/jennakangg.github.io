@@ -29,7 +29,7 @@ function PublicationTeaser({ title, teaser }) {
         <div className="publication-image-viewer">
           <div className="publication-image-toolbar">
             <button type="button" onClick={() => dialog.current.close()}>Close</button>
-            <a href={source}>Image source</a>
+            {source && <a href={source}>Image source</a>}
           </div>
           <img src={src} alt={alt} width={width} height={height} loading="lazy" />
         </div>

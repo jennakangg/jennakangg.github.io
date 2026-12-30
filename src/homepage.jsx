@@ -1,4 +1,5 @@
 import { ExperienceEntry } from "./components/ExperienceEntry.jsx";
+import { PortfolioTabs } from "./components/PortfolioTabs.jsx";
 import { PublicationEntry } from "./components/PublicationEntry.jsx";
 import { bio, experience, presentations, publications, teaching } from "./homepage-content.js";
 import { renderPage } from "./render-page.jsx";
@@ -59,32 +60,48 @@ function PublicationList({ items }) {
   );
 }
 
+const sections = [
+  {
+    id: "about-me",
+    title: "About Me",
+    anchors: ["work-experience"],
+    content: (
+      <>
+        {bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <h2 id="work-experience" className="portfolio-experience-heading">Work Experience</h2>
+        <ul className="entry-list">
+          {experience.map((job) => <ExperienceEntry key={job.dates} {...job} />)}
+        </ul>
+      </>
+    )
+  },
+  {
+    id: "publications",
+    title: "Publications",
+    content: <PublicationList items={publications} />
+  },
+  {
+    id: "posterspresentations",
+    title: "Posters/Presentations",
+    content: <PublicationList items={presentations} />
+  },
+  {
+    id: "teaching",
+    title: "Teaching",
+    content: (
+      <ul>
+        {teaching.map((course) => <li key={course}>{course}, <strong>Teaching Assistant</strong></li>)}
+      </ul>
+    )
+  }
+];
+
 function Homepage() {
   return (
     <div className="wrapper">
       <Profile />
-      <main>
-        <section>
-          <h2 id="about-me">About Me</h2>
-          {bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-
-          <h2 id="publications">Publications</h2>
-          <PublicationList items={publications} />
-
-          <h2 id="posterspresentations">Posters/Presentations</h2>
-          <PublicationList items={presentations} />
-
-          <h2 id="work-experience">Work Experience</h2>
-          <ul className="entry-list">
-            {experience.map((job) => <ExperienceEntry key={job.dates} {...job} />)}
-          </ul>
-
-          <h2 id="teaching">Teaching</h2>
-          <ul>
-            {teaching.map((course) => <li key={course}>{course}, <strong>Teaching Assistant</strong></li>)}
-          </ul>
-          <br />
-        </section>
+      <main className="portfolio">
+        <PortfolioTabs sections={sections} />
       </main>
       <ProfileLinks />
     </div>

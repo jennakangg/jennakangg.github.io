@@ -266,11 +266,59 @@ header ul a strong {
   display: block;
 }
 
-section {
+.portfolio {
   width: 650px;
   float: right;
   padding-top: 4em;
   padding-bottom: 50px;
+}
+
+.portfolio-tablist {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 8px 0;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e9ccd5;
+  background: #fff0f0;
+}
+
+.portfolio-tablist button {
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 0.35em;
+  background: transparent;
+  color: #395977;
+  font: inherit;
+  cursor: pointer;
+}
+
+.portfolio-tablist button:hover {
+  background: #fae2ea;
+}
+
+.portfolio-tablist button[aria-selected="true"] {
+  border-color: #bc84a4;
+  background: #f4dbe5;
+  font-weight: 600;
+}
+
+.portfolio-tablist button:focus-visible,
+.portfolio-panel:focus-visible {
+  outline: 2px solid #395977;
+  outline-offset: 2px;
+}
+
+.portfolio-panel,
+.portfolio-experience-heading {
+  scroll-margin-top: 7rem;
+}
+
+.portfolio-experience-heading {
+  margin-top: 32px;
 }
 
 small {
@@ -298,7 +346,7 @@ footer {
     width: auto;
     margin: 0;
   }
-  header, section, footer {
+  header, .portfolio, footer {
     float: none;
     position: static;
     width: auto;
@@ -306,7 +354,7 @@ footer {
   header {
     padding-right: 320px;
   }
-  section {
+  .portfolio {
     border: 3px solid #fcacbc;
     border-width: 5px 0;
     padding: 20px 0;
@@ -381,6 +429,14 @@ footer {
     padding: 0.4in;
     font-size: 12pt;
     color: #444;
+  }
+
+  .portfolio-tablist {
+    display: none;
+  }
+
+  .portfolio-panel[hidden] {
+    display: block;
   }
 }
 .biblink {
