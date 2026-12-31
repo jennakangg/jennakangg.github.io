@@ -272,6 +272,7 @@ const companies = {
 };
 
 export const experience = [
+  /*
   {
     company: companies.figma,
     role: "Incoming AI Applied Scientist Intern",
@@ -284,6 +285,7 @@ export const experience = [
     dates: "(Summer 2027)",
     description: "Embodied AI"
   },
+  */
   {
     company: companies.google,
     role: "Student Researcher",
